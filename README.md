@@ -51,6 +51,8 @@ module from this repository and installed from Settings, Plugins. There is no Ja
   again) and the MCP client.
 - `src/lib.rs`: the plugin, its options and the chat.
 - `src/view.rs`: what is drawn.
+- `scenes/`: what the pictures of the plugin on the Corvus GCS website show, for
+  `corvus-scene` (`src/scene` there). It is not part of the module.
 - `lang/`: German, French and the dialect file.
 
 ## What it needs

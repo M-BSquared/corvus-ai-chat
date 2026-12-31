@@ -1,0 +1,176 @@
+{
+  "scenes": [
+    {
+      "id": "plugin_ai_chat",
+      "web": "plugin-ai-chat",
+      "title": "AI Chat beside the map",
+      "page": "home",
+      "path": "swoop",
+      "takeoff": 8.0,
+      "plugin_settings": {
+        "ai-chat": {
+          "_options": {
+            "url": "http://127.0.0.1:8979",
+            "model": "local-model",
+            "offer": "all"
+          }
+        }
+      },
+      "settle": 50.0,
+      "steps": [
+        {
+          "at": 15,
+          "click": [
+            1380,
+            955
+          ]
+        },
+        {
+          "at": 16,
+          "text": "Mark a search area on the field and a keep out zone."
+        },
+        {
+          "at": 17,
+          "key": "Enter"
+        }
+      ],
+      "script": [
+        {
+          "tool": "draw_on_map",
+          "args": {
+            "shapes": [
+              {
+                "kind": "polygon",
+                "id": "area",
+                "color": "yellow",
+                "text": "Search area",
+                "points": [
+                  {
+                    "lat": 48.07655,
+                    "lon": 11.6421
+                  },
+                  {
+                    "lat": 48.07672,
+                    "lon": 11.6439
+                  },
+                  {
+                    "lat": 48.07612,
+                    "lon": 11.64405
+                  },
+                  {
+                    "lat": 48.07594,
+                    "lon": 11.6422
+                  }
+                ]
+              },
+              {
+                "kind": "circle",
+                "id": "keep",
+                "lat": 48.0762,
+                "lon": 11.64135,
+                "radius_m": 22,
+                "color": "red",
+                "text": "Keep out"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "list_drawings",
+          "args": {}
+        },
+        {
+          "say": "Drawn on your map:\n\n- **Search area**, in yellow, over the field\n- **Keep out**, 22 m around the trees\n\nNothing flies before you allow it."
+        }
+      ]
+    },
+    {
+      "id": "plugin_ai_chat_logs",
+      "web": "plugin-ai-chat-logs",
+      "title": "AI Chat looks for the cause of a crash",
+      "theme": "blue",
+      "page": "home",
+      "path": "parked",
+      "takeoff": 0.0,
+      "armed": false,
+      "mode": "POSCTL",
+      "review_log": [
+        [
+          "log_006_2026-09-14_16-05.ulg",
+          "loose_prop"
+        ],
+        [
+          "log_007_2026-09-15_09-20.ulg",
+          "hop"
+        ],
+        [
+          "log_008_2026-09-15_17-45.ulg",
+          "crash"
+        ],
+        [
+          "log_009_2026-09-16_10-40.ulg",
+          "tuned"
+        ]
+      ],
+      "script": [
+        {
+          "tool": "summarize_flight_logs",
+          "args": {
+            "newest": 4
+          }
+        },
+        {
+          "tool": "find_crash_cause",
+          "args": {
+            "file": "log_008_2026-09-15_17-45.ulg"
+          }
+        },
+        {
+          "tool": "read_log_signals",
+          "args": {
+            "file": "log_008_2026-09-15_17-45.ulg",
+            "signals": [
+              "roll",
+              "altitude",
+              "throttle"
+            ],
+            "from": -6,
+            "to": 1,
+            "around": "impact",
+            "points": 20
+          }
+        },
+        {
+          "say": "**Flight 008 ended in a crash.** What the log shows, in order:\n\n1. Roll leaves its setpoint in level flight.\n2. A third of a second later the autopilot reports that **motor 3 failed**.\n3. It falls about 40 m and the log ends on the ground.\n\nThe other three landed normally, but flight 006 shook far more than the rest. Check motor 3, its ESC and the wiring before the next flight."
+        }
+      ],
+      "plugin_settings": {
+        "ai-chat": {
+          "_options": {
+            "url": "http://127.0.0.1:8979",
+            "model": "local-model",
+            "offer": "all"
+          }
+        }
+      },
+      "settle": 40.0,
+      "steps": [
+        {
+          "at": 15,
+          "click": [
+            1380,
+            955
+          ]
+        },
+        {
+          "at": 16,
+          "text": "Which of my last flights went wrong, and why?"
+        },
+        {
+          "at": 17,
+          "key": "Enter"
+        }
+      ]
+    }
+  ]
+}
